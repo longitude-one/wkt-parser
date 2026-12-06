@@ -76,7 +76,7 @@ class Parser
      *
      * return an array of                point            ,linestring|multipoint,multilinestring|polygon, multipolygon      , geometry collection.
      *
-     * @return array{type: 'CIRCULARSTRING'|'GEOMETRYCOLLECTION'|'LINESTRING'|'MULTILINESTRING'|'MULTIPOINT'|'MULTIPOLYGON'|'POINT'|'POLYGON'|'TRIANGLE', value: array<array<array<array<array<array<array<array<int|string>|int|string>|int|string>|int|string>|int|string>|int|string>|int|string>|int|string>, srid: int|null, dimension: null}
+     * @return array{type: 'CIRCULARSTRING'|'GEOMETRYCOLLECTION'|'LINESTRING'|'MULTILINESTRING'|'MULTIPOINT'|'MULTIPOLYGON'|'POINT'|'POLYGON'|'TRIANGLE', value: array<array<array<array<array<array<array<array<int|string>|int|string>|int|string>|int|string>|int|string>|int|string>|int|string>|int|string>, srid: int|null, dimension: 'M'|'Z'|'ZM'|null}
      */
     public function parse(?string $input = null): array
     {
