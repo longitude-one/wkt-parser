@@ -46,16 +46,17 @@ docker compose run --rm app quality/php-stan/vendor/bin/phpstan analyse --config
 
 ## PHP Mess Detector
 
-To install PHP-Mess-Detector, run this command:
+Install PHPMD from the repository root with PHP 8.5, the version used by CI.
 
 ```bash
-docker compose run --rm app composer update --working-dir=quality/php-mess-detector
+composer update --working-dir=quality/php-mess-detector
 ```
 
-To test files:
+Run the same analyses as CI.
+
 ```bash
-docker compose run --rm app quality/php-mess-detector/vendor/bin/phpmd lib text quality/php-mess-detector/ruleset.xml
-docker compose run --rm app quality/php-mess-detector/vendor/bin/phpmd tests text quality/php-mess-detector/test-ruleset.xml
+./quality/php-mess-detector/vendor/bin/phpmd analyze lib --ruleset quality/php-mess-detector/ruleset.yml --format text
+./quality/php-mess-detector/vendor/bin/phpmd analyze tests --ruleset quality/php-mess-detector/test-ruleset.yml --format text
 ```
 
 

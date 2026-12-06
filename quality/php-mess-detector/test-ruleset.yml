@@ -1,0 +1,12 @@
+# PHPMD configuration, see https://phpmd.org/documentation/creating-a-ruleset.html
+name: 'WKT Parser test rules'
+description: 'PHPMD rules for the wkt-parser test suite.'
+rules:
+  - ref: rulesets/unusedcode.xml
+  - ref: rulesets/codesize.xml
+    exclude:
+      # Data providers may contain long lists of test cases.
+      - ExcessiveMethodLength
+  - ref: rulesets/naming.xml
+  - ref: rulesets/controversial.xml
+  - ref: rulesets/design.xml
