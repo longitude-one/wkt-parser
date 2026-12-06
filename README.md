@@ -35,6 +35,9 @@ and the [Spatial Decoder WKT Epic](https://github.com/longitude-one/spatial-deco
 Repository archival is a separate decision based on successor availability
 and remaining migration gaps.
 
+See the [WKT and EWKT migration guide](MIGRATION.md) for installation,
+before-and-after examples, and compatibility differences.
+
 ## Installation
 
 ```bash
