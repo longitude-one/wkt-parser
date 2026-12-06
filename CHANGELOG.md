@@ -3,6 +3,14 @@ All notable changes to this project will be documented in this file using the [K
 This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+### Support announcement
+- Feature updates and non-security bug fixes end on December 31, 2026 (inclusive).
+  Only security fixes are planned from January 1 through December 31, 2027
+  (inclusive). Support ends afterward.
+- Spatial Decoder is the successor for WKT and EWKT. Its latest published
+  version is the `1.0.0-RC.0` release candidate. See the
+  [support schedule](README.md#support-schedule).
+
 ### Added
 - Docker added (to help contributors)
 - Test for PHP version 8.3

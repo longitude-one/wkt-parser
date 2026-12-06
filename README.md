@@ -18,6 +18,23 @@ Lexer and parser library for 2D, 3D, and 4D WKT/EWKT spatial object strings.
 > [!NOTE]
 > This package is the continuation of the now abandoned [creof/wkt-parser](https://github.com/creof/wkt-parser) package.
 
+## Support schedule
+
+| Period | Planned support |
+| --- | --- |
+| Through December 31, 2026 (inclusive) | Feature updates and non-security bug fixes continue through this date. |
+| January 1 through December 31, 2027 (inclusive) | Security fixes only. |
+| From January 1, 2028 | Support ends. |
+
+[Spatial Decoder](https://github.com/longitude-one/spatial-decoder) is the
+successor for WKT and EWKT. Its latest published version,
+[1.0.0-RC.0](https://github.com/longitude-one/spatial-decoder/releases/tag/1.0.0-RC.0),
+is a release candidate. See the [WKT Parser roadmap](https://github.com/longitude-one/spatial-docs/blob/main/docs/wkt-parser/index.md)
+and the [Spatial Decoder WKT Epic](https://github.com/longitude-one/spatial-decoder/issues/4).
+
+Repository archival is a separate decision based on successor availability
+and remaining migration gaps.
+
 ## Installation
 
 ```bash
