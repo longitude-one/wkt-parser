@@ -99,16 +99,16 @@ jobs:
               id: composer-phpmd-cache
               uses: actions/cache@v6
               with:
-                  path: quality/php-cs-fixer/vendor/
+                  path: quality/php-mess-detector/vendor/
                   key: ${{ format('{0}-phpmd-{1}', runner.os, hashFiles('**/composer.lock')) }}
                   restore-keys: |
                       ${{ format('{0}-phpmd-', runner.os) }}
             - name: Install PHP-MESS-DETECTOR
               run: composer update --working-dir=quality/php-mess-detector
             - name: Run PHP-MESS-DETECTOR on lib directory
-              run: ./quality/php-mess-detector/vendor/bin/phpmd lib text quality/php-mess-detector/ruleset.xml
+              run: ./quality/php-mess-detector/vendor/bin/phpmd analyze lib --ruleset quality/php-mess-detector/ruleset.yml --format text
             - name: Run PHP-MESS-DETECTOR on tests directory
-              run: ./quality/php-mess-detector/vendor/bin/phpmd tests text quality/php-mess-detector/test-ruleset.xml
+              run: ./quality/php-mess-detector/vendor/bin/phpmd analyze tests --ruleset quality/php-mess-detector/test-ruleset.yml --format text
 
             ## PHP-STAN
             - name: Cache Composer PHP-STAN packages

@@ -1,0 +1,9 @@
+# PHPMD configuration, see https://phpmd.org/documentation/creating-a-ruleset.html
+name: 'WKT Parser source rules'
+description: 'PHPMD rules for the wkt-parser source code.'
+rules:
+  - ref: rulesets/unusedcode.xml
+  - ref: rulesets/codesize.xml
+  - ref: rulesets/naming.xml
+  - ref: rulesets/controversial.xml
+  - ref: rulesets/design.xml
