@@ -36,37 +36,37 @@ class ReUsedParserTest extends SpecificTestCase
     public function testReusedParser(): void
     {
         foreach (PointTest::pointProvider() as $name => $testData) {
-            /** @var array{type:string, value: (int|string)[], srid: ?int, dimension: ?string} $actual */
+            /** @var array{type:string, value: (float|int)[], srid: ?int, dimension: ?string} $actual */
             $actual = $this->parser->parse($testData[0]);
             self::assertPointParsed($testData[1], $testData[2], $testData[3], $actual, 'Failed dataset "'.$name.'"');
         }
         foreach (LineStringTest::lineStringProvider() as $name => $testData) {
-            /** @var array{type:string, value: (int|string)[][], srid: ?int, dimension: ?string} $actual */
+            /** @var array{type:string, value: (float|int)[][], srid: ?int, dimension: ?string} $actual */
             $actual = $this->parser->parse($testData[0]);
             self::assertLineStringParsed($testData[1], $testData[2], $testData[3], $actual, 'Failed dataset "'.$name.'"');
         }
         foreach (PolygonTest::polygonProvider() as $name => $testData) {
-            /** @var array{type:string, value: (int|string)[][][], srid: ?int, dimension: ?string} $actual */
+            /** @var array{type:string, value: (float|int)[][][], srid: ?int, dimension: ?string} $actual */
             $actual = $this->parser->parse($testData[0]);
             self::assertPolygonParsed($testData[1], $testData[2], $testData[3], $actual, 'Failed dataset "'.$name.'"');
         }
         foreach (MultiPointTest::multiPointProvider() as $name => $testData) {
-            /** @var array{type:string, value: (int|string)[][], srid: ?int, dimension: ?string} $actual */
+            /** @var array{type:string, value: (float|int)[][], srid: ?int, dimension: ?string} $actual */
             $actual = $this->parser->parse($testData[0]);
             self::assertMultiPointParsed($testData[1], $testData[2], $testData[3], $actual, 'Failed dataset "'.$name.'"');
         }
         foreach (MultiLineStringTest::multiLineStringProvider() as $name => $testData) {
-            /** @var array{type:string, value: (int|string)[][][], srid: ?int, dimension: ?string} $actual */
+            /** @var array{type:string, value: (float|int)[][][], srid: ?int, dimension: ?string} $actual */
             $actual = $this->parser->parse($testData[0]);
             self::assertMultiLineStringParsed($testData[1], $testData[2], $testData[3], $actual, 'Failed dataset "'.$name.'"');
         }
         foreach (MultiPolygonTest::multiPolygonProvider() as $name => $testData) {
-            /** @var array{type:string, value: (int|string)[][][][], srid: ?int, dimension: ?string} $actual */
+            /** @var array{type:string, value: (float|int)[][][][], srid: ?int, dimension: ?string} $actual */
             $actual = $this->parser->parse($testData[0]);
             self::assertMultiPolygonParsed($testData[1], $testData[2], $testData[3], $actual, 'Failed dataset "'.$name.'"');
         }
         foreach (GeometryCollectionTest::geometryCollectionProvider() as $name => $testData) {
-            /** @var array{type:string, value: array<array{'type': string, value:(int|string)[]|(int|string)[][]}>, srid: ?int, dimension: ?string} $actual */
+            /** @var array{type:string, value: array<array{'type': string, value:(float|int)[]|(float|int)[][]}>, srid: ?int, dimension: ?string} $actual */
             $actual = $this->parser->parse($testData[0]);
             self::assertGeometryCollectionParsed($testData[1], $testData[2], $testData[3], $actual, 'Failed dataset "'.$name.'"');
         }

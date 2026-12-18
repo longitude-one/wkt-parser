@@ -35,7 +35,7 @@ class MultiPolygonTest extends SpecificTestCase
     }
 
     /**
-     * @return \Generator<string, array{0: string, 1: ?int, 2: (int|string)[][][][], 3: ?string}, null, void>
+     * @return \Generator<string, array{0: string, 1: ?int, 2: (float|int)[][][][], 3: ?string}, null, void>
      */
     public static function multiPolygonProvider(): \Generator
     {
@@ -50,12 +50,12 @@ class MultiPolygonTest extends SpecificTestCase
     }
 
     /**
-     * @param (int|string)[][][][] $coordinates
+     * @param (float|int)[][][][] $coordinates
      */
     #[DataProvider('multiPolygonProvider')]
     public function testMultiPolygon(string $value, ?int $srid, array $coordinates, ?string $dimension): void
     {
-        /** @var array{type:string, value: (int|string)[][][][], srid: ?int, dimension: ?string} $actual */
+        /** @var array{type:string, value: (float|int)[][][][], srid: ?int, dimension: ?string} $actual */
         $actual = $this->parser->parse($value);
 
         self::assertMultiPolygonParsed($srid, $coordinates, $dimension, $actual);
