@@ -76,7 +76,7 @@ class Parser
      *
      * return an array of                point            ,linestring|multipoint,multilinestring|polygon, multipolygon      , geometry collection.
      *
-     * @return array{type: 'CIRCULARSTRING'|'GEOMETRYCOLLECTION'|'LINESTRING'|'MULTILINESTRING'|'MULTIPOINT'|'MULTIPOLYGON'|'POINT'|'POLYGON'|'TRIANGLE', value: array<array<array<array<array<array<array<array<int|string>|int|string>|int|string>|int|string>|int|string>|int|string>|int|string>|int|string>, srid: int|null, dimension: 'M'|'Z'|'ZM'|null}
+     * @return array{type: 'CIRCULARSTRING'|'GEOMETRYCOLLECTION'|'LINESTRING'|'MULTILINESTRING'|'MULTIPOINT'|'MULTIPOLYGON'|'POINT'|'POLYGON'|'TRIANGLE', value: array<array<array<array<array<array<array<array<float|int>|float|int>|float|int>|float|int>|float|int>|float|int>|float|int>|float|int>|array<array{type: 'CIRCULARSTRING'|'GEOMETRYCOLLECTION'|'LINESTRING'|'MULTILINESTRING'|'MULTIPOINT'|'MULTIPOLYGON'|'POINT'|'POLYGON'|'TRIANGLE', value: array<float|int>|array<float|int>[]|array<float|int>[][]|array<float|int>[][][]}>, srid: int|null, dimension: 'M'|'Z'|'ZM'|null}
      */
     public function parse(?string $input = null): array
     {
@@ -108,7 +108,7 @@ class Parser
     /**
      * Match CIRCULARSTRING value.
      *
-     * @return (int|string)[][]
+     * @return (float|int)[][]
      */
     protected function circularString(): array
     {
@@ -118,15 +118,17 @@ class Parser
     /**
      * Match a number and optional exponent.
      */
-    protected function coordinate(): string|int
+    protected function coordinate(): float|int
     {
         $this->match($this->lexer->isNextToken(Lexer::T_FLOAT) ? Lexer::T_FLOAT : Lexer::T_INTEGER);
 
-        return $this->lexer->value();
+        $value = $this->lexer->value();
+
+        return is_int($value) ? $value : (float) $value;
     }
 
     /**
-     * @return array<string|int>
+     * @return array<float|int>
      */
     protected function coordinates(int $count): array
     {
@@ -143,7 +145,7 @@ class Parser
      * Match a spatial geometry object.
      * return an array of                point            ,linestring|multipoint,multilinestring|polygon, multipolygon      , geometry collection.
      *
-     * @return array{type: 'CIRCULARSTRING'|'GEOMETRYCOLLECTION'|'LINESTRING'|'MULTILINESTRING'|'MULTIPOINT'|'MULTIPOLYGON'|'POINT'|'POLYGON'|'TRIANGLE', value: array<array<array<array<array<array<array<array<int|string>|int|string>|int|string>|int|string>|int|string>|int|string>|int|string>|int|string>}
+     * @return array{type: 'CIRCULARSTRING'|'GEOMETRYCOLLECTION'|'LINESTRING'|'MULTILINESTRING'|'MULTIPOINT'|'MULTIPOLYGON'|'POINT'|'POLYGON'|'TRIANGLE', value: array<array<array<array<array<array<array<array<float|int>|float|int>|float|int>|float|int>|float|int>|float|int>|float|int>|float|int>|array<array{type: 'CIRCULARSTRING'|'GEOMETRYCOLLECTION'|'LINESTRING'|'MULTILINESTRING'|'MULTIPOINT'|'MULTIPOLYGON'|'POINT'|'POLYGON'|'TRIANGLE', value: array<float|int>|array<float|int>[]|array<float|int>[][]|array<float|int>[][][]}>}
      */
     protected function geometry(): array
     {
@@ -213,7 +215,7 @@ class Parser
      *
      * no recursive here, only one level of geometry collection.
      *
-     * @return array{'type':'CIRCULARSTRING'|'GEOMETRYCOLLECTION'|'LINESTRING'|'MULTILINESTRING'|'MULTIPOINT'|'MULTIPOLYGON'|'POINT'|'POLYGON'|'TRIANGLE', 'value':array<int|string>|array<int|string>[]|array<int|string>[][]|array<int|string>[][][]}[]
+     * @return array{'type':'CIRCULARSTRING'|'GEOMETRYCOLLECTION'|'LINESTRING'|'MULTILINESTRING'|'MULTIPOINT'|'MULTIPOLYGON'|'POINT'|'POLYGON'|'TRIANGLE', 'value':array<float|int>|array<float|int>[]|array<float|int>[][]|array<float|int>[][][]}[]
      */
     protected function geometryCollection(): array
     {
@@ -231,7 +233,7 @@ class Parser
     /**
      * Match LINESTRING value.
      *
-     * @return array<int|string>[]
+     * @return array<float|int>[]
      */
     protected function lineString(): array
     {
@@ -259,7 +261,7 @@ class Parser
     /**
      * Match MULTILINESTRING value.
      *
-     * @return array<int|string>[][]
+     * @return array<float|int>[][]
      */
     protected function multiLineString(): array
     {
@@ -269,7 +271,7 @@ class Parser
     /**
      * Match MULTIPOINT value.
      *
-     * @return array<int|string>[]
+     * @return array<float|int>[]
      */
     protected function multiPoint(): array
     {
@@ -279,7 +281,7 @@ class Parser
     /**
      * Match MULTIPOLYGON value.
      *
-     * @return array<int|string>[][][]
+     * @return array<float|int>[][][]
      */
     protected function multiPolygon(): array
     {
@@ -304,7 +306,7 @@ class Parser
     /**
      * Match a coordinate pair.
      *
-     * @return array<int|string>
+     * @return array<float|int>
      */
     protected function point(): array
     {
@@ -336,7 +338,7 @@ class Parser
     /**
      * Match a list of coordinates.
      *
-     * @return (int|string)[][]
+     * @return (float|int)[][]
      */
     protected function pointList(): array
     {
@@ -354,7 +356,7 @@ class Parser
     /**
      * Match nested lists of coordinates.
      *
-     * @return array<int|string>[][]
+     * @return array<float|int>[][]
      */
     protected function pointLists(): array
     {
@@ -379,7 +381,7 @@ class Parser
     /**
      * Match POLYGON value.
      *
-     * @return array<int|string>[][]
+     * @return array<float|int>[][]
      */
     protected function polygon(): array
     {
@@ -406,7 +408,7 @@ class Parser
     /**
      * Match TRIANGLE value.
      *
-     * @return (int|string)[][]
+     * @return (float|int)[][]
      */
     protected function triangle(): array
     {

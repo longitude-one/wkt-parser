@@ -19,8 +19,8 @@ use PHPUnit\Framework\TestCase;
 class SpecificTestCase extends TestCase
 {
     /**
-     * @param (int|string)[][]                                                            $expectedCoordinates
-     * @param array{type:string, value: (int|string)[][], srid: ?int, dimension: ?string} $actual
+     * @param (float|int)[][]                                                            $expectedCoordinates
+     * @param array{type:string, value: (float|int)[][], srid: ?int, dimension: ?string} $actual
      */
     protected static function assertCircularStringParsed(?int $expectedSrid, array $expectedCoordinates, ?string $expectedDimension, array $actual, string $message = ''): void
     {
@@ -28,8 +28,8 @@ class SpecificTestCase extends TestCase
     }
 
     /**
-     * @param array<array{'type': string, value:(int|string)[]|(int|string)[][]}>                                                            $expectedCoordinates
-     * @param array{type:string, value: array<array{'type': string, value:(int|string)[]|(int|string)[][]}>, srid: ?int, dimension: ?string} $actual
+     * @param array<array{'type': string, value:(float|int)[]|(float|int)[][]}>                                                            $expectedCoordinates
+     * @param array{type:string, value: array<array{'type': string, value:(float|int)[]|(float|int)[][]}>, srid: ?int, dimension: ?string} $actual
      */
     protected static function assertGeometryCollectionParsed(?int $expectedSrid, array $expectedCoordinates, ?string $expectedDimension, array $actual, string $message = ''): void
     {
@@ -37,8 +37,8 @@ class SpecificTestCase extends TestCase
     }
 
     /**
-     * @param (int|string)[][]                                                            $expectedCoordinates
-     * @param array{type:string, value: (int|string)[][], srid: ?int, dimension: ?string} $actual
+     * @param (float|int)[][]                                                            $expectedCoordinates
+     * @param array{type:string, value: (float|int)[][], srid: ?int, dimension: ?string} $actual
      */
     protected static function assertLineStringParsed(?int $expectedSrid, array $expectedCoordinates, ?string $expectedDimension, array $actual, string $message = ''): void
     {
@@ -46,8 +46,8 @@ class SpecificTestCase extends TestCase
     }
 
     /**
-     * @param (int|string)[][][]                                                            $expectedCoordinates
-     * @param array{type:string, value: (int|string)[][][], srid: ?int, dimension: ?string} $actual
+     * @param (float|int)[][][]                                                            $expectedCoordinates
+     * @param array{type:string, value: (float|int)[][][], srid: ?int, dimension: ?string} $actual
      */
     protected static function assertMultiLineStringParsed(?int $expectedSrid, array $expectedCoordinates, ?string $expectedDimension, array $actual, string $message = ''): void
     {
@@ -55,8 +55,8 @@ class SpecificTestCase extends TestCase
     }
 
     /**
-     * @param (int|string)[][]                                                            $expectedCoordinates
-     * @param array{type:string, value: (int|string)[][], srid: ?int, dimension: ?string} $actual
+     * @param (float|int)[][]                                                            $expectedCoordinates
+     * @param array{type:string, value: (float|int)[][], srid: ?int, dimension: ?string} $actual
      */
     protected static function assertMultiPointParsed(?int $expectedSrid, array $expectedCoordinates, ?string $expectedDimension, array $actual, string $message = ''): void
     {
@@ -64,8 +64,8 @@ class SpecificTestCase extends TestCase
     }
 
     /**
-     * @param (int|string)[][][][]                                                            $expectedCoordinates
-     * @param array{type:string, value: (int|string)[][][][], srid: ?int, dimension: ?string} $actual
+     * @param (float|int)[][][][]                                                            $expectedCoordinates
+     * @param array{type:string, value: (float|int)[][][][], srid: ?int, dimension: ?string} $actual
      */
     protected static function assertMultiPolygonParsed(?int $expectedSrid, array $expectedCoordinates, ?string $expectedDimension, array $actual, string $message = ''): void
     {
@@ -73,8 +73,8 @@ class SpecificTestCase extends TestCase
     }
 
     /**
-     * @param (int|string)[]                                                            $expectedCoordinates
-     * @param array{type:string, value: (int|string)[], srid: ?int, dimension: ?string} $actual
+     * @param (float|int)[]                                                            $expectedCoordinates
+     * @param array{type:string, value: (float|int)[], srid: ?int, dimension: ?string} $actual
      */
     protected static function assertPointParsed(?int $expectedSrid, array $expectedCoordinates, ?string $expectedDimension, array $actual, string $message = ''): void
     {
@@ -82,8 +82,8 @@ class SpecificTestCase extends TestCase
     }
 
     /**
-     * @param (int|string)[][][]                                                            $expectedCoordinates
-     * @param array{type:string, value: (int|string)[][][], srid: ?int, dimension: ?string} $actual
+     * @param (float|int)[][][]                                                            $expectedCoordinates
+     * @param array{type:string, value: (float|int)[][][], srid: ?int, dimension: ?string} $actual
      */
     protected static function assertPolygonParsed(?int $expectedSrid, array $expectedCoordinates, ?string $expectedDimension, array $actual, string $message = ''): void
     {
@@ -91,8 +91,8 @@ class SpecificTestCase extends TestCase
     }
 
     /**
-     * @param (int|string)[][]                                                            $expectedCoordinates
-     * @param array{type:string, value: (int|string)[][], srid: ?int, dimension: ?string} $actual
+     * @param (float|int)[][]                                                            $expectedCoordinates
+     * @param array{type:string, value: (float|int)[][], srid: ?int, dimension: ?string} $actual
      */
     protected static function assertTriangleParsed(?int $expectedSrid, array $expectedCoordinates, ?string $expectedDimension, array $actual, string $message = ''): void
     {
@@ -100,8 +100,8 @@ class SpecificTestCase extends TestCase
     }
 
     /**
-     * @param (int|string)[]|(int|string)[][]|(int|string)[][][]|(int|string)[][][][]                                                            $expectedCoordinates
-     * @param array{type:string, value: (int|string)[]|(int|string)[][]|(int|string)[][][]|(int|string)[][][][], srid: ?int, dimension: ?string} $actual
+     * @param (float|int)[]|(float|int)[][]|(float|int)[][][]|(float|int)[][][][]|array<array{'type': string, value:(float|int)[]|(float|int)[][]}>                                                            $expectedCoordinates
+     * @param array{type:string, value: (float|int)[]|(float|int)[][]|(float|int)[][][]|(float|int)[][][][]|array<array{'type': string, value:(float|int)[]|(float|int)[][]}>, srid: ?int, dimension: ?string} $actual
      */
     private static function assertParsed(?int $expectedSrid, string $type, array $expectedCoordinates, ?string $expectedDimension, array $actual, string $message = ''): void
     {
