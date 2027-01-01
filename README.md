@@ -29,7 +29,8 @@ Lexer and parser library for 2D, 3D, and 4D WKT/EWKT spatial object strings.
 | From January 1, 2028 | Support ends. |
 
 [Spatial Decoder](https://github.com/longitude-one/spatial-decoder) is the
-successor for WKT and EWKT. Use its stable 1.x series for new integrations. See the [WKT Parser roadmap](https://github.com/longitude-one/spatial-docs/blob/main/docs/wkt-parser/index.md)
+successor for WKT and EWKT. Use its stable 1.x series for new integrations.
+See the [WKT Parser roadmap](https://github.com/longitude-one/spatial-docs/blob/main/docs/wkt-parser/index.md)
 and the [Spatial Decoder WKT Epic](https://github.com/longitude-one/spatial-decoder/issues/4).
 
 Repository archival is a separate decision based on successor availability
