@@ -6,7 +6,7 @@
  * PHP 8.2 | Symfony 6.3.*
  *
  * Copyright LongitudeOne - Alexandre Tranchant
- * Copyright 2023
+ * Copyright 2023-2027
  *
  */
 
