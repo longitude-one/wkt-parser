@@ -8,7 +8,7 @@ declare(strict_types=1);
  * PHP 8.1 - 8.5
  *
  * Copyright LongitudeOne - Alexandre Tranchant - Derek J. Lambert.
- * Copyright 2024-2026.
+ * Copyright 2024-2027.
  *
  */
 

@@ -1,8 +1,8 @@
 # Migrate WKT and EWKT parsing to Spatial Decoder
 
 Replace `Parser::parse()` with `Decoder::decode()` to read WKT and EWKT into
-Spatial Types objects. The examples use WKT Parser `3.0.1` and Spatial Decoder
-`1.0.0-RC.0` in separate Composer projects. Save each PHP example as
+Spatial Types objects. The examples use WKT Parser `3.0.1` and stable Spatial
+Decoder `1.0.0` in separate Composer projects. Save each PHP example as
 `decode.php` in its project directory and run `php decode.php`.
 
 ## Before with WKT Parser
@@ -32,13 +32,11 @@ echo json_encode($ewkt), PHP_EOL;
 
 ## After with Spatial Decoder
 
-Use PHP 8.4 or later within PHP 8.x. Both packages below are release
-candidates. Requiring the tested Spatial Types release explicitly lets Composer
-select it with the default stable minimum. Spatial Decoder requires
-`longitude-one/spatial-types:^1.0.0-RC.1`.
+Use PHP 8.4 or later within PHP 8.x. Composer installs the required Spatial
+Types dependency.
 
 ```bash
-composer require longitude-one/spatial-decoder:1.0.0-RC.0 longitude-one/spatial-types:1.0.0-RC.1
+composer require longitude-one/spatial-decoder:1.0.0
 ```
 
 ```php
@@ -89,7 +87,7 @@ format. Once all callers are migrated, remove the direct dependency with
 
 Both strategies build immutable Geometry objects by default. To select Geography,
 pass `['mode' => SpatialModelEnum::GEOGRAPHY]` to the strategy constructor and
-import `LongitudeOne\Core\Enum\SpatialModelEnum`. To allow in-place edits,
+import `LongitudeOne\SpatialCore\Enum\SpatialModelEnum`. To allow in-place edits,
 set `'mutable' => true`. The two options can be combined and apply to the
 entire object graph. Changing the family preserves coordinate order, values
 and SRID. See [strategy configuration] for accepted options.
@@ -131,8 +129,8 @@ a later WKT Parser revision and explains how those tests were adapted.
 See the [Spatial Decoder documentation index] and the release's [text decoding
 examples] for usage.
 
-[strategy configuration]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0-RC.0/docs/strategy-configuration.md#configure-wkt-ewkt-wkb-and-ewkb-output
+[strategy configuration]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0/docs/strategy-configuration.md#configure-the-built-in-strategies
 [legacy tests]: https://github.com/longitude-one/wkt-parser/tree/3.0.1/tests/LongitudeOne/Geo/WKT/Tests
 [historical compatibility inventory]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0-RC.0/tests/Legacy/EwktParser/README.md
 [Spatial Decoder documentation index]: https://www.longitude-one.fr/spatial-decoder/v1/
-[text decoding examples]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0-RC.0/docs/decoding.md#decode-a-point
+[text decoding examples]: https://github.com/longitude-one/spatial-decoder/blob/1.0.0/docs/decoding.md#decode-a-point
